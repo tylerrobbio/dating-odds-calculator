@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dating Odds Calculator - US Men</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        input[type="number"], select {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .range-separator {
+            color: #666;
+            font-weight: 500;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .probability {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .probability-number {
+            font-size: 56px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .probability-label {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .breakdown {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+        }
+
+        .breakdown h3 {
+            color: #444;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-label {
+            color: #666;
+        }
+
+        .breakdown-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .context {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4f8;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .context strong {
+            color: #333;
+        }
+
+        .footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dating Odds Calculator</h1>
+        <p class="subtitle">How likely are you to find a guy meeting your standards? (US Men)</p>
+
+        <div class="form-group">
+            <label>Minimum Height</label>
+            <div class="input-row">
+                <input type="number" id="height-ft" placeholder="Feet" min="4" max="7" value="5">
+                <input type="number" id="height-in" placeholder="Inches" min="0" max="11" value="10">
+            </div>
+            <p class="input-hint">Average US male height: 5'9" (175 cm)</p>
+        </div>
+
+        <div class="form-group">
+            <label>Minimum Annual Income</label>
+            <div class="input-row">
+                <span style="font-size: 18px; color: #666;">$</span>
+                <input type="number" id="income" placeholder="e.g., 75000" min="0" step="5000" value="75000">
+            </div>
+            <p class="input-hint">Median US male income: ~$62,000/year</p>
+        </div>
+
+        <div class="form-group">
+            <label>Age Range</label>
+            <div class="input-row">
+                <input type="number" id="age-min" placeholder="Min" min="18" max="99" value="25">
+                <span class="range-separator">to</span>
+                <input type="number" id="age-max" placeholder="Max" min="18" max="99" value="35">
+            </div>
+            <p class="input-hint">Specify your preferred age range</p>
+        </div>
+
+        <div class="form-group">
+            <label>Location Preference</label>
+            <select id="location">
+                <option value="all">Anywhere in the US</option>
+                <option value="northeast">Northeast (NY, MA, PA, NJ, etc.)</option>
+                <option value="midwest">Midwest (IL, OH, MI, etc.)</option>
+                <option value="south">South (TX, FL, GA, NC, etc.)</option>
+                <option value="west">West (CA, WA, CO, AZ, etc.)</option>
+                <option value="major_city">Major Metro Areas Only</option>
+            </select>
+            <p class="input-hint">Regional population affects your dating pool size</p>
+        </div>
+
+        <button onclick="calculate()">Calculate My Odds</button>
+
+        <div class="results" id="results">
+            <div class="probability">
+                <div class="probability-number" id="final-prob">0%</div>
+                <div class="probability-label">of US men meet all your criteria</div>
+            </div>
+
+            <div class="breakdown">
+                <h3>Breakdown by Criteria</h3>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Height requirement</span>
+                    <span class="breakdown-value" id="height-pct">0%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Income requirement</span>
+                    <span class="breakdown-value" id="income-pct">0%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Age range</span>
+                    <span class="breakdown-value" id="age-pct">0%</span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Location pool</span>
+                    <span class="breakdown-value" id="location-pct">0%</span>
+                </div>
+            </div>
+
+            <div class="context" id="context"></div>
+        </div>
+
+        <div class="footer">
+            Based on US Census data, CDC anthropometric data, and BLS income statistics.<br>
+            Assumes criteria are independent. Actual results may vary.
+        </div>
+    </div>
+
+    <script>
+        // Height distribution for US men (normal distribution)
+        // Mean: 5'9" (69 inches), SD: 2.9 inches
+        function heightPercentile(minHeightInches) {
+            const mean = 69; // 5'9"
+            const sd = 2.9;
+            const z = (minHeightInches - mean) / sd;
+            // Approximation of 1 - CDF for normal distribution
+            const p = 0.5 * (1 + erf(z / Math.sqrt(2)));
+            return Math.max(0, Math.min(1, 1 - p));
+        }
+
+        // Error function approximation
+        function erf(x) {
+            const a1 =  0.254829592;
+            const a2 = -0.284496736;
+            const a3 =  1.421413741;
+            const a4 = -1.453152027;
+            const a5 =  1.061405429;
+            const p  =  0.3275911;
+
+            const sign = x < 0 ? -1 : 1;
+            x = Math.abs(x);
+
+            const t = 1.0 / (1.0 + p * x);
+            const y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+
+            return sign * y;
+        }
+
+        // Income distribution for US men (log-normal approximation)
+        // Based on BLS and Census data
+        function incomePercentile(minIncome) {
+            if (minIncome <= 0) return 1;
+
+            // Log-normal parameters for US male income
+            // Median ~$62,000, mean ~$75,000
+            const mu = 10.9; // ln(median)
+            const sigma = 0.85;
+
+            const z = (Math.log(minIncome) - mu) / sigma;
+            const p = 0.5 * (1 + erf(z / Math.sqrt(2)));
+            return Math.max(0, Math.min(1, 1 - p));
+        }
+
+        // Age distribution of adult US men (18+)
+        // Simplified based on Census age brackets
+        function agePercentile(minAge, maxAge) {
+            // Approximate percentage of adult men in each age bracket
+            const ageDistribution = {
+                18: 0.018, 19: 0.018, 20: 0.018, 21: 0.018, 22: 0.018,
+                23: 0.017, 24: 0.017, 25: 0.017, 26: 0.017, 27: 0.017,
+                28: 0.016, 29: 0.016, 30: 0.016, 31: 0.016, 32: 0.016,
+                33: 0.015, 34: 0.015, 35: 0.015, 36: 0.015, 37: 0.015,
+                38: 0.014, 39: 0.014, 40: 0.014, 41: 0.014, 42: 0.014,
+                43: 0.013, 44: 0.013, 45: 0.013, 46: 0.013, 47: 0.013,
+                48: 0.012, 49: 0.012, 50: 0.012, 51: 0.012, 52: 0.012,
+                53: 0.011, 54: 0.011, 55: 0.011, 56: 0.011, 57: 0.011,
+                58: 0.010, 59: 0.010, 60: 0.010, 61: 0.010, 62: 0.010,
+                63: 0.009, 64: 0.009, 65: 0.009, 66: 0.008, 67: 0.008,
+                68: 0.008, 69: 0.007, 70: 0.007
+            };
+
+            let total = 0;
+            for (let age = Math.max(18, minAge); age <= Math.min(99, maxAge); age++) {
+                total += ageDistribution[age] || 0.005;
+            }
+
+            return Math.min(1, total);
+        }
+
+        // Regional population percentages
+        function locationPercentile(region) {
+            const regions = {
+                'all': 1.0,
+                'northeast': 0.17,
+                'midwest': 0.21,
+                'south': 0.38,
+                'west': 0.24,
+                'major_city': 0.30
+            };
+            return regions[region] || 1.0;
+        }
+
+        function calculate() {
+            const heightFt = parseInt(document.getElementById('height-ft').value) || 5;
+            const heightIn = parseInt(document.getElementById('height-in').value) || 9;
+            const totalHeightInches = heightFt * 12 + heightIn;
+
+            const income = parseInt(document.getElementById('income').value) || 0;
+            const ageMin = parseInt(document.getElementById('age-min').value) || 18;
+            const ageMax = parseInt(document.getElementById('age-max').value) || 99;
+            const location = document.getElementById('location').value;
+
+            const heightPct = heightPercentile(totalHeightInches);
+            const incomePct = incomePercentile(income);
+            const agePct = agePercentile(ageMin, ageMax);
+            const locationPct = locationPercentile(location);
+
+            // Combined probability (assuming independence)
+            const combinedPct = heightPct * incomePct * agePct;
+
+            // Display results
+            document.getElementById('height-pct').textContent = (heightPct * 100).toFixed(1) + '%';
+            document.getElementById('income-pct').textContent = (incomePct * 100).toFixed(1) + '%';
+            document.getElementById('age-pct').textContent = (agePct * 100).toFixed(1) + '%';
+            document.getElementById('location-pct').textContent = (locationPct * 100).toFixed(1) + '%';
+
+            const finalPct = combinedPct * 100;
+            let displayPct;
+            if (finalPct < 0.01) {
+                displayPct = '< 0.01%';
+            } else if (finalPct < 1) {
+                displayPct = finalPct.toFixed(2) + '%';
+            } else {
+                displayPct = finalPct.toFixed(1) + '%';
+            }
+
+            document.getElementById('final-prob').textContent = displayPct;
+
+            // Calculate approximate number of men
+            const totalUSMen = 165000000; // Adult men in US
+            const poolSize = Math.round(totalUSMen * locationPct);
+            const matchingMen = Math.round(poolSize * combinedPct);
+
+            let context = `<strong>In perspective:</strong> `;
+            if (matchingMen >= 1000000) {
+                context += `About ${(matchingMen / 1000000).toFixed(1)} million men in your selected area meet all your criteria.`;
+            } else if (matchingMen >= 1000) {
+                context += `About ${(matchingMen / 1000).toFixed(0)}K men in your selected area meet all your criteria.`;
+            } else if (matchingMen > 0) {
+                context += `About ${matchingMen.toLocaleString()} men in your selected area meet all your criteria.`;
+            } else {
+                context += `Very few men meet all these criteria. Consider relaxing one or more requirements.`;
+            }
+
+            // Add height context
+            context += `<br><br>`;
+            if (totalHeightInches >= 72) {
+                context += `Note: Only ~${(heightPct * 100).toFixed(0)}% of men are ${heightFt}'${heightIn}" or taller. `;
+            }
+            if (income >= 100000) {
+                context += `Top ${(incomePct * 100).toFixed(0)}% of male earners make $${(income/1000).toFixed(0)}K+.`;
+            }
+
+            document.getElementById('context').innerHTML = context;
+            document.getElementById('results').classList.add('show');
+        }
+
+        // Calculate on load with defaults
+        window.onload = calculate;
+    </script>
+</body>
+</html>
